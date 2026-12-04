@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A simple RenderBox widget that represents a gap with specified width and height.
 ///

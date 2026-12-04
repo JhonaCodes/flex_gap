@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A custom version of the Flex widget that represents a flexible row or column in a flex_gap layout.
 ///

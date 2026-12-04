@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A customized version of SingleChildScrollView that provides additional flexibility within a flex_gap layout.
 ///

@@ -1,6 +1,6 @@
 import 'package:flex_gap/ui/widget/expanded_gap.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,7 +24,9 @@ void main() {
     // Expectations
     // Adjust expectations based on your widget logic
     expect(
-        renderBox.size.width, equals(200.0)); // Assuming horizontal expansion
+      renderBox.size.width,
+      equals(200.0),
+    ); // Assuming horizontal expansion
     expect(renderBox.size.height, equals(100.0));
   });
 
@@ -58,9 +60,7 @@ class _BaseTestExpanded extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        body: SizedBox(height: 300, width: 300, child: child),
-      ),
+      home: Scaffold(body: SizedBox(height: 300, width: 300, child: child)),
     );
   }
 }

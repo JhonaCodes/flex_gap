@@ -26,6 +26,6 @@
 ///
 /// * The English translation uses American English spelling and grammar.
 /// * The keywords are also translated into English for better searchability.
-library flex_gap;
+library;
 
 export 'package:flex_gap/ui/flex_gap_widget.dart';

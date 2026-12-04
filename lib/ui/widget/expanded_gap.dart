@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A custom version of the Flexible widget that represents an expanded space within a flex_gap layout.
 ///
@@ -14,8 +14,9 @@ import 'package:flutter/material.dart';
 ///
 class ExpandedGap extends Flexible {
   const ExpandedGap({super.key, Widget? child})
-      : super(
-            fit: FlexFit.tight,
-            child: child ?? const SizedBox.shrink(),
-            flex: 1);
+    : super(
+        fit: FlexFit.tight,
+        child: child ?? const SizedBox.shrink(),
+        flex: 1,
+      );
 }

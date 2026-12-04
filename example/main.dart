@@ -1,10 +1,15 @@
 import 'package:flex_gap/flex_gap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
+/// Entry point of the Flutter application.
 void main() {
   runApp(const MyApp());
 }
 
+/// Root widget of the application.
+///
+/// This widget sets up the [MaterialApp] with a custom theme
+/// and a main screen displaying a container that uses [FlexGap].
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -24,7 +29,14 @@ class MyApp extends StatelessWidget {
             margin: const EdgeInsets.all(10),
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
-                border: Border.all(color: Colors.black, strokeAlign: 1)),
+              border: Border.all(color: Colors.black, strokeAlign: 1),
+            ),
+
+            /// The [FlexGap] widget arranges its children with flexible spacing.
+            ///
+            /// It supports inserting custom spacing between specific items
+            /// (`locatedSpace`), a global spacing (`globalSpace`) between all children,
+            /// and even an initial spacer (`startSpacerIndex`) before a given index.
             child: FlexGap(
               axis: Axis.vertical,
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -46,8 +58,13 @@ class MyApp extends StatelessWidget {
   }
 }
 
+/// A simple colored square widget used inside the layout.
+///
+/// Useful for visualizing spacing behavior in [FlexGap].
 class GapWidget extends StatelessWidget {
+  /// The base color of the square.
   final Color color;
+
   const GapWidget({super.key, required this.color});
 
   @override
@@ -56,210 +73,79 @@ class GapWidget extends StatelessWidget {
       height: 50,
       width: 50,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(7),
-          color: color.withOpacity(0.3),
-          border: Border.all(color: color, strokeAlign: 1)),
+        borderRadius: BorderRadius.circular(7),
+        color: color.withAlpha(150),
+        border: Border.all(color: color, strokeAlign: 1),
+      ),
     );
   }
 }
 
 List<Widget> _listElements = const [
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.black,
-  ),
-  GapWidget(
-    color: Colors.deepOrange,
-  ),
-  GapWidget(
-    color: Colors.teal,
-  ),
-  GapWidget(
-    color: Colors.amber,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
-  GapWidget(
-    color: Colors.blue,
-  ),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.black),
+  GapWidget(color: Colors.deepOrange),
+  GapWidget(color: Colors.teal),
+  GapWidget(color: Colors.amber),
+  GapWidget(color: Colors.blue),
+  GapWidget(color: Colors.blue),
 ];
