@@ -1,7 +1,7 @@
 import 'package:flex_gap/ui/widget/expanded_gap.dart';
 import 'package:flex_gap/ui/widget/main_flex_gap.dart';
 import 'package:flex_gap/ui/widget/scroll_gap.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import '../core/widget_list_controller.dart';
 
@@ -47,20 +47,21 @@ class FlexGap extends StatelessWidget {
   final bool isAdaptive;
   final ScrollController? scrollController;
   final bool isScrollableWithReverse;
-  const FlexGap(
-      {super.key,
-      required this.children,
-      this.axis,
-      this.startSpacerIndex = 0,
-      this.globalSpace = 0.0,
-      this.locatedSpace = const {},
-      this.crossAxisAlignment,
-      this.mainAxisAlignment,
-      this.isScrollable = false,
-      this.physics,
-      this.isAdaptive = false,
-      this.scrollController,
-      this.isScrollableWithReverse = false});
+  const FlexGap({
+    super.key,
+    required this.children,
+    this.axis,
+    this.startSpacerIndex = 0,
+    this.globalSpace = 0.0,
+    this.locatedSpace = const {},
+    this.crossAxisAlignment,
+    this.mainAxisAlignment,
+    this.isScrollable = false,
+    this.physics,
+    this.isAdaptive = false,
+    this.scrollController,
+    this.isScrollableWithReverse = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +98,9 @@ class FlexGap extends StatelessWidget {
     if (startSpacerIndex > 0 &&
         !isScrollable &&
         !isScrollableWithReverse &&
-        !isAdaptive) return controller.withExpanded();
+        !isAdaptive) {
+      return controller.withExpanded();
+    }
 
     if (globalSpace > 0 && !isAdaptive && locatedSpace.isEmpty) {
       return controller.withGlobalSpace();

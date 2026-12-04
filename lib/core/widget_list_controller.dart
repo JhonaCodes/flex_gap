@@ -1,6 +1,6 @@
 import 'package:flex_gap/render/box_gap.dart';
 import 'package:flex_gap/ui/widget/expanded_gap.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// [ProcessOnFor] Function type for processing elements in a list with an index.
 ///
@@ -61,8 +61,13 @@ class WidgetListController {
   final Axis? _axis;
   final Map<int, double> _locatedSpace;
   final int _startSpacerIndex;
-  WidgetListController(this._children, this._axis, this._startSpacerIndex,
-      this._globalSpace, this._locatedSpace);
+  WidgetListController(
+    this._children,
+    this._axis,
+    this._startSpacerIndex,
+    this._globalSpace,
+    this._locatedSpace,
+  );
 
   /// List of widgets for spacing and layout manipulation.
   ///
@@ -123,7 +128,7 @@ class WidgetListController {
   /// Parameters:
   ///   - `currentIndex`: The current index being processed.
   ///
-  _addSPaceByOrientation(int currentIndex) {
+  void _addSPaceByOrientation(int currentIndex) {
     if (currentIndex > 0) _addByAxis(_globalSpace!);
   }
 
@@ -140,7 +145,7 @@ class WidgetListController {
   /// Parameters:
   ///   - `index`: The index at which to add the [ExpandedGap] widget.
   ///
-  _addExpandedGap(int index) {
+  void _addExpandedGap(int index) {
     if (index == _startSpacerIndex) {
       _spacedChildren.add(const ExpandedGap());
     }
@@ -157,14 +162,14 @@ class WidgetListController {
   /// Parameters:
   ///   - `index`: The index at which to add the space widget.
   ///
-  _addSpaceByIndex(int index) {
+  void _addSpaceByIndex(int index) {
     if (_locatedSpace.containsKey(index)) _addByAxis(_locatedSpace[index]!);
   }
 
   List<Widget> indexSpaceGlobalSpaceAndOrScrollable() => _forList((index) {
-        _addSpaceByIndex(index);
-        _addSPaceByOrientation(index);
-      });
+    _addSpaceByIndex(index);
+    _addSPaceByOrientation(index);
+  });
 
   /// Iterates over the children list and applies a processing function to each element.
   ///
@@ -212,7 +217,7 @@ class WidgetListController {
   /// Parameters:
   ///   - `space`: The amount of space to add (either width or height, depending on the axis).
   ///
-  _addByAxis(double space) {
+  void _addByAxis(double space) {
     if (_axis == Axis.horizontal) {
       _spacedChildren.add(RenderBoxGap(width: space));
     }
